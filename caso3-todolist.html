@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 3 - Lista de Tarefas</title>
+</head>
+<body>
+
+  <h2>Lista de Tarefas</h2>
+
+  <input type="text" id="tarefa" placeholder="Digite uma tarefa...">
+  <button onclick="adicionarTarefa()">Adicionar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    // Desafio extra: carregar tarefas salvas no localStorage
+    let tarefas = carregarTarefas();
+    renderizarLista();
+
+    function adicionarTarefa() {
+      const input = document.getElementById('tarefa');
+      const texto = input.value.trim();
+
+      if (!texto) return;
+
+      tarefas.push({ texto: texto, concluida: false });
+      salvarTarefas();
+      renderizarLista();
+      input.value = '';
+    }
+
+    // Desafio extra: clicar na tarefa para riscar (marcar como concluída)
+    function alternarConcluida(index) {
+      tarefas[index].concluida = !tarefas[index].concluida;
+      salvarTarefas();
+      renderizarLista();
+    }
+
+    // Desafio extra: botão de remover ao lado de cada tarefa
+    function removerTarefa(index) {
+      tarefas.splice(index, 1);
+      salvarTarefas();
+      renderizarLista();
+    }
+
+    function renderizarLista() {
+      const lista = document.getElementById('lista');
+      lista.innerHTML = '';
+
+      tarefas.forEach(function(tarefa, i) {
+        const li   = document.createElement('li');
+        const span = document.createElement('span');
+        const btn  = document.createElement('button');
+
+        span.textContent = tarefa.texto;
+        span.style.cursor = 'pointer';
+
+        // Se concluída, risca o texto
+        if (tarefa.concluida) {
+          span.style.textDecoration = 'line-through';
+          span.style.color = 'gray';
+        }
+
+        span.onclick = function() { alternarConcluida(i); };
+
+        btn.textContent = 'Remover';
+        btn.onclick = function() { removerTarefa(i); };
+
+        li.appendChild(span);
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
+    }
+
+    // Desafio extra: salvar no localStorage
+    function salvarTarefas() {
+      localStorage.setItem('tarefas', JSON.stringify(tarefas));
+    }
+
+    function carregarTarefas() {
+      const salvo = localStorage.getItem('tarefas');
+      return salvo ? JSON.parse(salvo) : [];
+    }
+  </script>
+
+</body>
+</html>
