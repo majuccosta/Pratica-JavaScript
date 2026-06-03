@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 2 - Sistema de Notas</title>
+</head>
+<body>
+
+  <h2>Sistema de Notas do Aluno</h2>
+
+  <label>Nome do aluno:</label><br>
+  <input type="text" id="nome" placeholder="ex: João Silva"><br><br>
+
+  <label>Nota da Prova 1:</label><br>
+  <input type="number" id="nota1" placeholder="0 a 10"><br><br>
+
+  <label>Nota da Prova 2:</label><br>
+  <input type="number" id="nota2" placeholder="0 a 10"><br><br>
+
+  <label>Nota da Prova 3:</label><br>
+  <input type="number" id="nota3" placeholder="0 a 10"><br><br>
+
+  <button onclick="verificarNotas()">Verificar Situação</button>
+
+  <script>
+    // Desafio extra: função separada para calcular a média
+    function calcularMedia(n1, n2, n3) {
+      return (n1 + n2 + n3) / 3;
+    }
+
+    function verificarNotas() {
+      // Desafio extra: pegar o nome do aluno
+      const nome = document.getElementById('nome').value || 'Aluno(a)';
+      const n1   = parseFloat(document.getElementById('nota1').value);
+      const n2   = parseFloat(document.getElementById('nota2').value);
+      const n3   = parseFloat(document.getElementById('nota3').value);
+
+      // Validação
+      if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+        alert('Digite as três notas!');
+        return;
+      }
+
+      const media = calcularMedia(n1, n2, n3);
+
+      // Estrutura condicional para definir a situação
+      let situacao;
+      if (media >= 7) {
+        situacao = 'Aprovado(a)';
+      } else if (media >= 5) {
+        situacao = 'Recuperação';
+      } else {
+        situacao = 'Reprovado(a)';
+      }
+
+      // Exibir resultado com alert() conforme pedido
+      alert(
+        'Aluno(a): ' + nome + '\n' +
+        'Média: ' + media.toFixed(2) + '\n' +
+        'Situação: ' + situacao
+      );
+    }
+  </script>
+
+</body>
+</html>
