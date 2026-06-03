@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Caso 1 - Calculadora de Desconto</title>
+</head>
+<body>
+
+  <h2>Calculadora de Desconto</h2>
+
+  <label>Valor do produto (R$):</label><br>
+  <input type="number" id="valor" placeholder="ex: 250.00"><br><br>
+
+  <label>Desconto (%):</label><br>
+  <input type="number" id="desconto" placeholder="ex: 10"><br><br>
+
+  <button onclick="calcularDesconto()">Calcular</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function calcularDesconto() {
+      // Pega os valores digitados pelo usuário
+      const valor    = parseFloat(document.getElementById('valor').value);
+      const desconto = parseFloat(document.getElementById('desconto').value);
+
+      // Desafio extra: validar se o usuário digitou um número válido
+      if (isNaN(valor) || isNaN(desconto) || valor < 0 || desconto < 0 || desconto > 100) {
+        document.getElementById('resultado').textContent = 'Digite valores numéricos válidos.';
+        return;
+      }
+
+      const valorDesconto = valor * (desconto / 100);
+      const valorFinal    = valor - valorDesconto;
+
+      // Desafio extra: exibir com duas casas decimais usando toFixed(2)
+      document.getElementById('resultado').textContent =
+        'Valor original: R$ ' + valor.toFixed(2) + '\n' +
+        'Desconto (' + desconto + '%): R$ ' + valorDesconto.toFixed(2) + '\n' +
+        'Valor final: R$ ' + valorFinal.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
